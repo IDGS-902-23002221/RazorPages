@@ -1,0 +1,23 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.IMCModel
+
+<form method="post">
+        <label>Peso</label>
+        <input asp-for="Peso" type="number" />
+        
+        <label>Altura (metros)</label>
+        <input asp-for="Altura" type="number" step="0.01" />
+        <button type="submit"> Calcular</button>
+</form>
+
+@if(Model.Resultado > 0)
+{
+    <P>Tu IMC es: @Model.Resultado</P>
+    @* mode.algo es como se leen los datos del pagemodel en la vista *@
+
+    <P>@Model.Clasificacion</P>
+
+    <img src="@Model.ImagenUrl" alt="Recomendacion" style="max-width:400px; max-height: 400px" />
+}
+
+
