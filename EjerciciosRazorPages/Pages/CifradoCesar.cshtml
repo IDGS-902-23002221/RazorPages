@@ -1,0 +1,19 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.CifradoCesarModel
+
+<form method="post">
+    <label> Mensaje </label>
+    <input asp-for="mensaje" type="text" />
+
+    <label> Numero de posiciones a recorrer</label>
+    <input asp-for="n" type="number"/>
+    <button type="submit" asp-page-handler="Cifrar"> Cifrar</button>
+    <button type="submit" asp-page-handler="Decifrar"> Decifrar</button>
+</form>
+
+@if(!string.IsNullOrEmpty(Model.resultado))
+{
+    <p>Resultado: @Model.resultado</p>    
+
+}
+
