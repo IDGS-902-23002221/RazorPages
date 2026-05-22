@@ -1,0 +1,22 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.ExpansionDeBinomioModel
+
+<form method="post">
+    <label> Introduce a</label>
+    <input asp-for="a" type="number" />
+
+    <label> Introduce b</label>
+    <input asp-for="b" type="number" />
+
+    <label> Introduce la potencia</label>
+    <input asp-for="n" type="number" />
+    <button type="submit" asp-page-handler="Expandir"> Expandir </button>
+</form>
+
+@if(!string.IsNullOrEmpty(Model.resultado)){
+   <p>
+        @Model.resultado
+   </p>
+}
+
+
