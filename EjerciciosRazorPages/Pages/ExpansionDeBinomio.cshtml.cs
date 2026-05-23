@@ -12,6 +12,12 @@ namespace EjerciciosRazorPages.Pages
         [BindProperty]
         public int b { get; set; }
 
+        [BindProperty]
+        public string x { get; set; }
+        
+        [BindProperty]
+        public string y { get; set; }
+
         public string resultado { get; set; }
 
         public long factorial(int n)
@@ -29,14 +35,14 @@ namespace EjerciciosRazorPages.Pages
             return factorial(n) / (factorial(k) * factorial(n - k));
         }
 
-        private string construirTermino(long coeficiente, int a, int b, int expX, int expY)
+        private string construirTermino(long coeficiente, int a, int b,string x, string y, int expX, int expY)
         {
             string termino = "";
 
             long coefTotal = coeficiente * (long)Math.Pow(a, expX) * (long)Math.Pow(b, expY);
             termino += coefTotal;
 
-            if (expX > 0) termino += "x";
+            if (expX > 0) termino += "y";
             if (expX > 1) termino += "^" + expX;
             if (expY > 0) termino += "y";
             if (expY > 1) termino += "^" + expY;
@@ -44,14 +50,14 @@ namespace EjerciciosRazorPages.Pages
             return termino;
         }
 
-        private string expandir(int a, int b, int n)
+        private string expandir(int a, int b,string x, string y, int n)
         {
             string resultado = "";
 
             for (int k = 0; k <= n; k++)
             {
                 long coef = coeficiente(n, k);
-                string termino = construirTermino(coef, a, b, n-k,k);
+                string termino = construirTermino(coef, a, b,x,y, n-k,k);
                 resultado += termino;
                 if (k < n) resultado += " + ";
             }
@@ -64,7 +70,7 @@ namespace EjerciciosRazorPages.Pages
 
         public void OnPostExpandir()
         {
-            resultado = expandir(a, b, n);
+            resultado = expandir(a, b,x,y, n);
         }
     }
 }

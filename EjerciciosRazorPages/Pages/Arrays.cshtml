@@ -1,0 +1,25 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.ArraysModel
+
+
+<p>Arreglo</p>
+@foreach(var n in Model.arreglo)
+{
+    <span style="border: 1px solid black; padding: 5px;">@n</span>
+}
+<br />
+<br />
+
+<p>Arreglo ordenado </p>
+@foreach(var n in Model.arregloOrdenado)
+{
+    <span style="border: 1px solid black; padding: 5px;">@n</span>
+}
+<br />
+<br />
+<br />
+
+<p>Suma: @Model.suma</p>
+<p>Promedio @Model.prom</p>
+<p>Moda: @Model.moda</p>
+<p>Mediana: @Model.mediana</p>
